@@ -64,9 +64,8 @@ import org.apache.spark.sql.types.{IntegerType, StringType, StructField, StructT
        assig(events).show()
      }
      catch{
-       case ex : Exception=>{
+       case ex : Exception=>
          print("an error occured")
-       }
      }
      finally{
        print("i am finally block")
