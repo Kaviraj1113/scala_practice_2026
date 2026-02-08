@@ -1,10 +1,10 @@
 import org.apache.commons.collections.list.LazyList
 import org.apache.spark.SparkContext
 import org.apache.spark.sql.{DataFrame, SparkSession}
-import org.apache.spark.sql.functions.{col, column, lit, when}
+import org.apache.spark.sql.functions.{col, column, initcap, lit, when}
 import org.apache.spark.sql.types.{IntegerType, StringType, StructField, StructType}
-
-import java.io.FileNotFoundException
+//
+//import java.io.FileNotFoundException
 object Jan2 {
 def main(args:Array[String]):Unit= {
 //    val sc = new SparkContext("local[4]","spark-owner")
@@ -20,23 +20,23 @@ def main(args:Array[String]):Unit= {
 //  val a = str.take(10)
 //  print(a)
 
-    val spark = SparkSession.builder()
-               .appName("Spark-prog")
-               .master("local[*]")
-               .getOrCreate()
+//    val spark = SparkSession.builder()
+//               .appName("Spark-prog")
+//               .master("local[*]")
+//               .getOrCreate()
 
-//    val ddlschema="ID Int,Name String,Age Int"
+  //val ddlschema="ID Int,Name String,Age Int"
 //
-////    val pgschema=StructType(List(
-////        StructField("ID",IntegerType,nullable=true),
-////        StructField("Name",StringType,nullable=true),
-////        StructField("Age",IntegerType,nullable=true)
-////    ))
+//    val pgschema=StructType(List(
+//        StructField("ID",IntegerType,nullable=true),
+//        StructField("Name",StringType,nullable=true),
+//        StructField("Age",IntegerType,nullable=true)
+//    ))
 //
 //    val df = spark.read.format("csv")
 //            .option("header",true)
 //            .schema(ddlschema)
-////            .option("mode","PERMISSIVE")
+//            .option("mode","PERMISSIVE")
 //            .option("path","C://Users/Dhinesh/Documents/Book.csv")
 //            .load()
 //
@@ -50,7 +50,7 @@ def main(args:Array[String]):Unit= {
 //          .otherwise("not eligible").alias("status")
 //    ).show()
     //df.printSchema()
-
+//
 //    val mylist=List(
 //        (1,"mohan",56),
 //        (2,"veer",45),
@@ -70,8 +70,8 @@ def main(args:Array[String]):Unit= {
 //)
 //    val df=spark.createDataFrame(employees)
 //    val df2 = df.toDF("id", "name", "age")
-    //df2.select(col("id"),col("name"),col("age"),
-    //when(col("age")>=18,true).otherwise(false).alias("is_adult")).show()
+//    df2.select(col("id"),col("name"),col("age"),
+//    when(col("age")>=18,true).otherwise(false).alias("is_adult")).show()
 //
 //    df2.createOrReplaceTempView("kavin")
 //
@@ -81,28 +81,32 @@ def main(args:Array[String]):Unit= {
 //       end as status from kavin
 //    """
 //    ).show()
-    try {
-        print(" am entering try block ")
-        val mylist = List(
-            (1, "mohan", 56),
-            (2, "veer", 45),
-            (3, "vinay", 67)
-        )
-        val df = spark.createDataFrame(mylist)
-        val df2 = df.toDF("id", "name", "Aage")
-        def isEligible(df: DataFrame): DataFrame = {
-            df.select(col("id"),
-                when(col("age") > 55, lit("eleigible")).otherwise(lit("not-eligible")).alias("status")
-            )
-        }
-    isEligible(df2).show()
-    }
-    catch{
-        case ex : Exception=>{
-            print("an error occured")
-        }
-    }
-    finally{
-        print("i am finally block")
-    }
+    //try {
+//        print(" am entering try block ")
+//        val mylist = List(
+//            (1, "mohan", 56),
+//            (2, "veer", 45),
+//            (3, "vinay", 67)
+//        )
+//        val df = spark.createDataFrame(mylist)
+//        val df2 = df.toDF("id", "name", "Aage")
+//        def isEligible(df: DataFrame): DataFrame = {
+//            df.select(col("id"),
+//                when(col("age") > 55, lit("eleigible")).otherwise(lit("not-eligible")).alias("status")
+//            )
+//        }
+//    isEligible(df2).show()
+//    }
+//    catch{
+//        case ex : Exception=>{
+//            print("an error occured")
+//        }
+//    }
+//    finally{
+//        print("i am finally block")
+//    }
+//import spark.implicits._
+//val df = List("kaviraj ulagarajan").toDF("Name")
+//  val df2 = df.withColumn("cam_name",initcap(col("Name")))
+//df2.show()
 }}
